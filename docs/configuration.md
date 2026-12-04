@@ -40,7 +40,7 @@ spec:
     arm: true|false
   minecraft:
     java:
-      openjdk: "8|16 use jdk 8 for <1.17 java server version"
+      openjdk: "8|16|17|21|25 use 25 for 26.x, 21 for 1.20.5-1.21.x, 17 for 1.18-1.20.4, 16 for 1.17, 8 for <1.17"
       xmx: 2G
       xms: 2G
       options:
@@ -160,7 +160,7 @@ Configure JVM settings for optimal performance:
 spec:
   minecraft:
     java:
-      openjdk: "17"
+      openjdk: 25
       xmx: 4G
       xms: 4G
       options:
