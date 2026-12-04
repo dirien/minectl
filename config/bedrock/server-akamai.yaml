@@ -16,7 +16,7 @@ spec:
     port: 19132
   minecraft:
     edition: bedrock
-    version: 1.26.0.2
+    version: 1.26.66.1
     eula: true
     properties: |
       server-name=Akamai Connected Cloud Minecraft

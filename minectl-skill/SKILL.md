@@ -46,6 +46,8 @@ spec:
       motd=My Minecraft Server
 ```
 
+Match `openjdk` to the Minecraft version: vanilla Java `26.3` (latest) needs `openjdk: 25`, 1.20.5–1.21.x needs `21`. The latest Bedrock release is `1.26.66.1` (no `java` block needed).
+
 ### Choosing an Edition
 
 | Edition | Best for |
