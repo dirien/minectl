@@ -199,91 +199,91 @@ func ListProvisioner(options *MinectlProvisionerListOpts, u *ui.UI) (*MinectlPro
 
 func getProvisioner(provider, region string) (automation.Automation, error) { //nolint:gocyclo // large switch is inherent to provider selection
 	switch provider {
-	case model.PROVIDER_HETZNER:
+	case model.ProviderHetzner:
 		cloudProvider, err := hetzner.NewHetzner(os.Getenv("HCLOUD_TOKEN"))
 		if err != nil {
 			return nil, err
 		}
 		return cloudProvider, nil
-	case model.PROVIDER_DIGITALOCEAN:
+	case model.ProviderDigitalocean:
 		cloudProvider, err := do.NewDigitalOcean(os.Getenv("DIGITALOCEAN_TOKEN"))
 		if err != nil {
 			return nil, err
 		}
 		return cloudProvider, nil
-	case model.PROVIDER_CIVO:
+	case model.ProviderCivo:
 		cloudProvider, err := civo.NewCivo(os.Getenv("CIVO_TOKEN"), region)
 		if err != nil {
 			return nil, err
 		}
 		return cloudProvider, nil
-	case model.PROVIDER_SCALEWAY:
+	case model.ProviderScaleway:
 		cloudProvider, err := scaleway.NewScaleway(os.Getenv("ACCESS_KEY"), os.Getenv("SECRET_KEY"), os.Getenv("ORGANISATION_ID"), region)
 		if err != nil {
 			return nil, err
 		}
 		return cloudProvider, nil
-	case model.PROVIDER_AKAMAI:
+	case model.ProviderAkamai:
 		cloudProvider, err := akamai.NewAkamai(os.Getenv("LINODE_TOKEN"))
 		if err != nil {
 			return nil, err
 		}
 		return cloudProvider, nil
-	case model.PROVIDER_OVH:
+	case model.ProviderOvh:
 		cloudProvider, err := ovh.NewOVHcloud(os.Getenv("OVH_ENDPOINT"), os.Getenv("APPLICATION_KEY"), os.Getenv("APPLICATION_SECRET"), os.Getenv("CONSUMER_KEY"), os.Getenv("SERVICENAME"), region)
 		if err != nil {
 			return nil, err
 		}
 		return cloudProvider, nil
-	case model.PROVIDER_GCE:
+	case model.ProviderGce:
 		cloudProvider, err := gce.NewGCE(region)
 		if err != nil {
 			return nil, err
 		}
 		return cloudProvider, nil
-	case model.PROVIDER_VULTR:
+	case model.ProviderVultr:
 		cloudProvider, err := vultr.NewVultr(os.Getenv("VULTR_API_KEY"))
 		if err != nil {
 			return nil, err
 		}
 		return cloudProvider, nil
-	case model.PROVIDER_AZURE:
+	case model.ProviderAzure:
 		cloudProvider, err := azure.NewAzure()
 		if err != nil {
 			return nil, err
 		}
 		return cloudProvider, nil
-	case model.PROVIDER_OCI:
+	case model.ProviderOci:
 		cloudProvider, err := oci.NewOCI()
 		if err != nil {
 			return nil, err
 		}
 		return cloudProvider, nil
-	case model.PROVIDER_AWS:
+	case model.ProviderAws:
 		cloudProvider, err := aws.NewAWS(region)
 		if err != nil {
 			return nil, err
 		}
 		return cloudProvider, nil
-	case model.PROVIDER_VEXXHOST:
+	case model.ProviderVexxhost:
 		cloudProvider, err := vexxhost.NewVEXXHOST()
 		if err != nil {
 			return nil, err
 		}
 		return cloudProvider, nil
-	case model.PROVIDER_FUGA:
+	case model.ProviderFuga:
 		cloudProvider, err := fuga.NewFuga()
 		if err != nil {
 			return nil, err
 		}
 		return cloudProvider, nil
-	case model.PROVIDER_EXOSCALE:
+	case model.ProviderExoscale:
 		cloudProvider, err := exoscale.NewExoscale(os.Getenv("EXOSCALE_API_KEY"), os.Getenv("EXOSCALE_API_SECRET"))
 		if err != nil {
 			return nil, err
 		}
 		return cloudProvider, nil
-	case model.PROVIDER_MULTIPASS:
+	case model.ProviderMultipass:
 		cloudProvider, err := multipass.NewMultipass()
 		if err != nil {
 			return nil, err
