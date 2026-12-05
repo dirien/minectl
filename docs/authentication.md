@@ -208,14 +208,6 @@ When running on EC2, credentials are automatically retrieved from the instance m
 4. IAM instance profile (EC2)
 5. Container credentials (ECS/Fargate)
 
-### VEXXHOST
-
-It is recommended to store OpenStack credentials as environment variables because it decouples credential information from source code.
-
-Download the `OpenStack RC File` from the Horizon UI by clicking on the "Download OpenStack RC File" button at the top right-hand corner.
-
-To execute the file, run `source xxxx-openrc.sh` and you will be prompted for your password.
-
 ### Multipass
 
 > Set the plan to cpu-memG. For example: `1-2G`
