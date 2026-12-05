@@ -19,7 +19,7 @@ spec:
     version: 1.26.66.1
     eula: true
     properties: |
-      server-name=Civo Minecraft
+      server-name=OCI Minecraft - Bedrock edition
       gamemode=survival
       force-gamemode=false
       difficulty=normal
