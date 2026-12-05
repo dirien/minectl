@@ -137,8 +137,8 @@ github.com/deepmap/oapi-codegen v1.9.1 h1:yHmEnA7jSTUMQgV+uN02WpZtwHnz2CBW3mZRIx
 github.com/deepmap/oapi-codegen v1.9.1/go.mod h1:PLqNAhdedP8ttRpBBkzLKU3bp+Fpy+tTgeAMlztR2cw=
 github.com/digitalocean/godo v1.233.0 h1:4v1RboHNcPyMvT8y/1hSPm7gt1Cbfl+0jMKRYwjLL2s=
 github.com/digitalocean/godo v1.233.0/go.mod h1:xQsWpVCCbkDrWisHA72hPzPlnC+4W5w/McZY5ij9uvU=
-github.com/dirien/minectl-sdk v0.21.0 h1:YrIC19XO8/yVXO0woxtKslVpsJInG1HmgSw8MNeR+Es=
-github.com/dirien/minectl-sdk v0.21.0/go.mod h1:tCQ/tFEoji6qX/mXDZeHDIIHh52WiSK4Seb8tR5a7qs=
+github.com/dirien/minectl-sdk v0.22.0 h1:HOlJBlfc3gaFECw6aBkgL+w6jWSu5uka347ACySRZco=
+github.com/dirien/minectl-sdk v0.22.0/go.mod h1:TYUGZH/MrLm8i///Liw1snOTAV8iDNcmB1+XMzv8aKw=
 github.com/dirien/ovh-go-sdk v0.2.0 h1:hIL39yxXnUNEUw1gn3g2cA9QKj2cHdbbowAyq8tHug4=
 github.com/dirien/ovh-go-sdk v0.2.0/go.mod h1:kz6dmFoAym8NbdVTdGRzQuTGfRNoMrSuevxvxxBPVjA=
 github.com/dustin/go-humanize v1.1.0 h1:dbKTrvD0klcbBV/h4AWJdMuZogJACoMlvWIWZ5b2xWg=
