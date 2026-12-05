@@ -1,6 +1,8 @@
 ## New - Java 26.3 and Bedrock 1.26.66.1 support
 
-`minectl 🗺`️️ supports `Minecraft: Java Edition 26.3` and `Minecraft: Bedrock Edition 1.26.66.1`. Java 26.x servers require Java 25 (`openjdk: 25`).
+`minectl 🗺`️️ supports `Minecraft: Java Edition 26.3` and `Minecraft: Bedrock Edition 1.26.66.1`.
+
+<img alt="logo" src="docs/img/26_3_logo.jpg" width="40%"/>
 
 # `minectl 🗺`
 
