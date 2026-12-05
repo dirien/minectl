@@ -78,9 +78,18 @@ func isBedrockEdition(edition string) bool {
 	return edition == "bedrock" || edition == "nukkit" || edition == "powernukkit"
 }
 
-// bedrockTransportProperty makes Bedrock 1.26.x listen for RakNet on server-port.
-// Bedrock defaults to NetherNet, and then clients can't connect by IP and port.
-const bedrockTransportProperty = "transport=raknet"
+// bedrockServerPort is the server port that the wizard config template uses for Bedrock.
+const bedrockServerPort = 19132
+
+// bedrockDefaultProperties are the server.properties defaults that Bedrock 1.26.x needs
+// so players can join. NetherNet is the only transport that Bedrock supports: the server
+// takes the signaling handshake on TCP server-port and then runs gameplay over UDP.
+// server-udp-ports pins gameplay UDP to the server port instead of random ephemeral
+// ports, so one TCP+UDP firewall rule on that port is enough.
+var bedrockDefaultProperties = []struct{ key, value string }{
+	{"transport", "nethernet"},
+	{"server-udp-ports", strconv.Itoa(bedrockServerPort)},
+}
 
 // withEditionDefaultProperties adds server.properties defaults that an edition
 // needs to accept connections. It keeps any value the user already set.
@@ -88,17 +97,21 @@ func withEditionDefaultProperties(edition, properties string) string {
 	if edition != "bedrock" {
 		return properties
 	}
+	set := map[string]bool{}
 	for line := range strings.SplitSeq(properties, "\n") {
 		key, _, _ := strings.Cut(strings.TrimSpace(line), "=")
-		if strings.TrimSpace(key) == "transport" {
-			return properties
+		set[strings.TrimSpace(key)] = true
+	}
+	lines := []string{}
+	if trimmed := strings.TrimRight(properties, "\n"); trimmed != "" {
+		lines = append(lines, trimmed)
+	}
+	for _, p := range bedrockDefaultProperties {
+		if !set[p.key] {
+			lines = append(lines, p.key+"="+p.value)
 		}
 	}
-	trimmed := strings.TrimRight(properties, "\n")
-	if trimmed == "" {
-		return bedrockTransportProperty
-	}
-	return trimmed + "\n" + bedrockTransportProperty
+	return strings.Join(lines, "\n")
 }
 
 func runWizard(cmd *cobra.Command, _ []string) error {

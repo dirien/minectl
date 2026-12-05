@@ -1,8 +1,15 @@
 package minectl
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
-const bedrockEdition = "bedrock"
+const (
+	bedrockEdition  = "bedrock"
+	levelSeed       = "level-seed=abc"
+	bedrockDefaults = "transport=nethernet\nserver-udp-ports=19132"
+)
 
 func TestWithEditionDefaultProperties(t *testing.T) {
 	tests := []struct {
@@ -11,13 +18,16 @@ func TestWithEditionDefaultProperties(t *testing.T) {
 		properties string
 		want       string
 	}{
-		{"bedrock empty", bedrockEdition, "", "transport=raknet"},
-		{"bedrock appends", bedrockEdition, "level-seed=abc\nview-distance=10", "level-seed=abc\nview-distance=10\ntransport=raknet"},
-		{"bedrock trailing newline", bedrockEdition, "level-seed=abc\n", "level-seed=abc\ntransport=raknet"},
-		{"bedrock keeps user transport", bedrockEdition, "transport=nethernet", "transport=nethernet"},
-		{"bedrock keeps spaced user transport", bedrockEdition, "level-seed=abc\n  transport = raknet", "level-seed=abc\n  transport = raknet"},
-		{"java untouched", "java", "level-seed=abc", "level-seed=abc"},
+		{"bedrock empty", bedrockEdition, "", bedrockDefaults},
+		{"bedrock appends", bedrockEdition, "level-seed=abc\nview-distance=10", "level-seed=abc\nview-distance=10\n" + bedrockDefaults},
+		{"bedrock trailing newline", bedrockEdition, levelSeed + "\n", levelSeed + "\n" + bedrockDefaults},
+		{"bedrock keeps user transport", bedrockEdition, "transport=custom", "transport=custom\nserver-udp-ports=19132"},
+		{"bedrock keeps spaced user transport", bedrockEdition, "level-seed=abc\n  transport = custom", "level-seed=abc\n  transport = custom\nserver-udp-ports=19132"},
+		{"bedrock keeps user udp ports", bedrockEdition, "server-udp-ports=20000", "server-udp-ports=20000\ntransport=nethernet"},
+		{"bedrock keeps both user values", bedrockEdition, "transport=nethernet\nserver-udp-ports=20000", "transport=nethernet\nserver-udp-ports=20000"},
+		{"java untouched", "java", levelSeed, levelSeed},
 		{"nukkit untouched", "nukkit", "", ""},
+		{"powernukkit untouched", "powernukkit", "", ""},
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -25,5 +35,13 @@ func TestWithEditionDefaultProperties(t *testing.T) {
 				t.Errorf("withEditionDefaultProperties(%q, %q) = %q, want %q", tt.edition, tt.properties, got, tt.want)
 			}
 		})
+	}
+}
+
+func TestWithEditionDefaultPropertiesNeverAddsRakNet(t *testing.T) {
+	for _, props := range []string{"", levelSeed, "server-udp-ports=19132"} {
+		if got := withEditionDefaultProperties(bedrockEdition, props); strings.Contains(got, "transport=raknet") {
+			t.Errorf("withEditionDefaultProperties(%q, %q) = %q, must not contain transport=raknet", bedrockEdition, props, got)
+		}
 	}
 }

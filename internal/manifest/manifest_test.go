@@ -14,9 +14,13 @@ const (
 	latestBedrockVersion = "1.26.66.1"
 )
 
-// bedrockRakNetTransport makes Bedrock 1.26.x listen for RakNet on server-port.
-// Without it the server defaults to NetherNet and clients can't connect by IP and port.
-const bedrockRakNetTransport = "transport=raknet"
+// Bedrock 1.26.x only accepts players over NetherNet: the signaling handshake uses TCP
+// server-port and gameplay uses UDP on server-udp-ports. With transport=raknet the server
+// answers RakNet pings, but players can't join.
+var (
+	bedrockWantProps   = []string{"transport=nethernet", "server-udp-ports=19132"}
+	bedrockUnwantProps = []string{"transport=raknet"}
+)
 
 type exampleManifestCase struct {
 	name        string
@@ -25,12 +29,13 @@ type exampleManifestCase struct {
 	wantVersion string
 	wantJDK     int      // 0 means the edition does not use Java
 	wantProps   []string // server.properties lines that must be present
+	unwantProps []string // server.properties lines that must be absent
 }
 
 func TestShippedExampleManifests(t *testing.T) {
 	tests := []exampleManifestCase{
-		{"java examples", "../../config/java/*.yaml", "java", latestJavaVersion, latestJavaJDK, nil},
-		{"bedrock examples", "../../config/bedrock/*.yaml", "bedrock", latestBedrockVersion, 0, []string{bedrockRakNetTransport}},
+		{"java examples", "../../config/java/*.yaml", "java", latestJavaVersion, latestJavaJDK, nil, nil},
+		{"bedrock examples", "../../config/bedrock/*.yaml", "bedrock", latestBedrockVersion, 0, bedrockWantProps, bedrockUnwantProps},
 	}
 
 	for _, tt := range tests {
@@ -70,7 +75,7 @@ func assertExampleManifest(t *testing.T, file string, tt exampleManifestCase) {
 	if got := res.GetVersion(); got != tt.wantVersion {
 		t.Errorf("GetVersion() = %q, want %q", got, tt.wantVersion)
 	}
-	assertProperties(t, res.GetProperties(), tt.wantProps)
+	assertProperties(t, res.GetProperties(), tt.wantProps, tt.unwantProps)
 	if tt.wantJDK == 0 {
 		return
 	}
@@ -79,8 +84,9 @@ func assertExampleManifest(t *testing.T, file string, tt exampleManifestCase) {
 	}
 }
 
-// assertProperties checks that every wanted line is present in the server.properties content.
-func assertProperties(t *testing.T, properties string, want []string) {
+// assertProperties checks that every wanted line is present and every unwanted line is
+// absent in the server.properties content.
+func assertProperties(t *testing.T, properties string, want, unwant []string) {
 	t.Helper()
 	lines := strings.Split(properties, "\n")
 	for i := range lines {
@@ -89,6 +95,11 @@ func assertProperties(t *testing.T, properties string, want []string) {
 	for _, w := range want {
 		if !slices.Contains(lines, w) {
 			t.Errorf("properties missing %q", w)
+		}
+	}
+	for _, u := range unwant {
+		if slices.Contains(lines, u) {
+			t.Errorf("properties must not contain %q", u)
 		}
 	}
 }
