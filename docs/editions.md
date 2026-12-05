@@ -10,6 +10,8 @@
 
 The Vanilla software is the original, untouched, unmodified Minecraft server software created and distributed directly by Mojang.
 
+> Java Edition 26.x servers require Java 25. Set `openjdk: 25` in your manifest.
+
 ### CraftBukkit
 
 CraftBukkit is a lightly modified version of the Vanilla software allowing it to be able to run Bukkit plugins.
