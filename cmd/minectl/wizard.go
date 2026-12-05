@@ -43,7 +43,6 @@ var providerOptions = []huh.Option[string]{
 	huh.NewOption("Azure", "Azure"),
 	huh.NewOption("Oracle Cloud Infrastructure", "Oracle Cloud Infrastructure"),
 	huh.NewOption("Amazon Web Services", "Amazon Web Services"),
-	huh.NewOption("VEXXHOST", "VEXXHOST"),
 	huh.NewOption("Ubuntu Multipass", "Ubuntu Multipass"),
 	huh.NewOption("Exoscale", "Exoscale"),
 	huh.NewOption("Fuga Cloud", "Fuga Cloud"),
