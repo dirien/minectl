@@ -78,6 +78,29 @@ func isBedrockEdition(edition string) bool {
 	return edition == "bedrock" || edition == "nukkit" || edition == "powernukkit"
 }
 
+// bedrockTransportProperty makes Bedrock 1.26.x listen for RakNet on server-port.
+// Bedrock defaults to NetherNet, and then clients can't connect by IP and port.
+const bedrockTransportProperty = "transport=raknet"
+
+// withEditionDefaultProperties adds server.properties defaults that an edition
+// needs to accept connections. It keeps any value the user already set.
+func withEditionDefaultProperties(edition, properties string) string {
+	if edition != "bedrock" {
+		return properties
+	}
+	for line := range strings.SplitSeq(properties, "\n") {
+		key, _, _ := strings.Cut(strings.TrimSpace(line), "=")
+		if strings.TrimSpace(key) == "transport" {
+			return properties
+		}
+	}
+	trimmed := strings.TrimRight(properties, "\n")
+	if trimmed == "" {
+		return bedrockTransportProperty
+	}
+	return trimmed + "\n" + bedrockTransportProperty
+}
+
 func runWizard(cmd *cobra.Command, _ []string) error {
 	minectlUI.Info("minectl configuration file wizard")
 
@@ -249,6 +272,7 @@ func runWizard(cmd *cobra.Command, _ []string) error {
 
 	// Set features
 	wizard.Features = features
+	wizard.Properties = withEditionDefaultProperties(wizard.Edition, wizard.Properties)
 
 	config, err := template.NewTemplateConfig(wizard)
 	if err != nil {

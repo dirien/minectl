@@ -2,6 +2,8 @@ package manifest
 
 import (
 	"path/filepath"
+	"slices"
+	"strings"
 	"testing"
 )
 
@@ -12,18 +14,23 @@ const (
 	latestBedrockVersion = "1.26.66.1"
 )
 
+// bedrockRakNetTransport makes Bedrock 1.26.x listen for RakNet on server-port.
+// Without it the server defaults to NetherNet and clients can't connect by IP and port.
+const bedrockRakNetTransport = "transport=raknet"
+
 type exampleManifestCase struct {
 	name        string
 	pattern     string
 	edition     string
 	wantVersion string
-	wantJDK     int // 0 means the edition does not use Java
+	wantJDK     int      // 0 means the edition does not use Java
+	wantProps   []string // server.properties lines that must be present
 }
 
 func TestShippedExampleManifests(t *testing.T) {
 	tests := []exampleManifestCase{
-		{"java examples", "../../config/java/*.yaml", "java", latestJavaVersion, latestJavaJDK},
-		{"bedrock examples", "../../config/bedrock/*.yaml", "bedrock", latestBedrockVersion, 0},
+		{"java examples", "../../config/java/*.yaml", "java", latestJavaVersion, latestJavaJDK, nil},
+		{"bedrock examples", "../../config/bedrock/*.yaml", "bedrock", latestBedrockVersion, 0, []string{bedrockRakNetTransport}},
 	}
 
 	for _, tt := range tests {
@@ -50,7 +57,7 @@ func globManifests(t *testing.T, pattern string) []string {
 	return files
 }
 
-// assertExampleManifest checks that a shipped manifest targets the expected edition and versions.
+// assertExampleManifest checks that a shipped manifest targets the expected edition, versions and properties.
 func assertExampleManifest(t *testing.T, file string, tt exampleManifestCase) {
 	t.Helper()
 	res, err := NewMinecraftResource(file)
@@ -63,10 +70,25 @@ func assertExampleManifest(t *testing.T, file string, tt exampleManifestCase) {
 	if got := res.GetVersion(); got != tt.wantVersion {
 		t.Errorf("GetVersion() = %q, want %q", got, tt.wantVersion)
 	}
+	assertProperties(t, res.GetProperties(), tt.wantProps)
 	if tt.wantJDK == 0 {
 		return
 	}
 	if got := res.GetJDKVersion(); got != tt.wantJDK {
 		t.Errorf("GetJDKVersion() = %d, want %d", got, tt.wantJDK)
+	}
+}
+
+// assertProperties checks that every wanted line is present in the server.properties content.
+func assertProperties(t *testing.T, properties string, want []string) {
+	t.Helper()
+	lines := strings.Split(properties, "\n")
+	for i := range lines {
+		lines[i] = strings.TrimSpace(lines[i])
+	}
+	for _, w := range want {
+		if !slices.Contains(lines, w) {
+			t.Errorf("properties missing %q", w)
+		}
 	}
 }

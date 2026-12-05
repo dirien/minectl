@@ -28,6 +28,7 @@ spec:
       online-mode=true
       white-list=false
       server-portv6=19133
+      transport=raknet
       view-distance=32
       tick-distance=4
       player-idle-timeout=30
