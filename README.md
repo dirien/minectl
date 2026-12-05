@@ -23,7 +23,6 @@
 ![Microsoft Azure](https://img.shields.io/badge/Microsoft_Azure-0078D4?style=for-the-badge&logo=microsoft-azure&logoColor=white)
 ![Oracle Cloud Infrastructure](https://img.shields.io/badge/Oracle_Cloud_Infrastructure-F80000?style=for-the-badge&logo=oracle&logoColor=white)
 ![Amazon AWS](https://img.shields.io/badge/Amazon_AWS-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)
-![VEXXHOST](https://img.shields.io/badge/VEXXHOST-2A1659?style=for-the-badge&logo=vexxhost&logoColor=white)
 ![Exoscale](https://img.shields.io/badge/Exoscale-DA291C?style=for-the-badge&logo=exoscale&logoColor=white)
 ![Fuga Cloud](https://img.shields.io/badge/fuga_cloud-242F4B?style=for-the-badge&logo=fugacloud&logoColor=white)
 
@@ -71,7 +70,6 @@ It is a private side project of me, to learn more about Go, CLI and multi-cloud 
 | Azure | https://azure.microsoft.com/en-us/ |
 | Oracle Cloud Infrastructure | https://www.oracle.com/cloud/ |
 | Amazon AWS | https://aws.amazon.com/ |
-| VEXXHOST | https://vexxhost.com/ |
 | Exoscale | https://www.exoscale.com/ |
 | Fuga Cloud | https://fuga.cloud/ |
 
