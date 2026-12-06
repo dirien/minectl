@@ -5,7 +5,7 @@ description: "Use this skill for every message containing the word \"minectl\". 
 
 # minectl
 
-minectl creates and manages Minecraft servers on 14 cloud providers via declarative YAML manifests.
+minectl creates and manages Minecraft servers on 13 cloud providers via declarative YAML manifests.
 
 ## Creating a Manifest
 

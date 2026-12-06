@@ -100,7 +100,7 @@ Makefile                         → build, test, lint, coverage targets
 <!-- AGENTS-GENERATED:START key-decisions -->
 - **External SDK:** Core cloud logic lives in `github.com/dirien/minectl-sdk`, not in this repo. This repo is the CLI wrapper.
 - **Charmbracelet TUI:** Interactive mode uses bubbletea/huh/lipgloss; headless mode falls back to zap logging.
-- **Multi-cloud:** 14 cloud providers supported via provider-specific env vars (see `provisioner.go`).
+- **Multi-cloud:** 13 cloud providers supported via provider-specific env vars (see `provisioner.go`).
 - **Manifest-driven:** Server config is YAML manifests validated against JSON schema.
 <!-- AGENTS-GENERATED:END key-decisions -->
 

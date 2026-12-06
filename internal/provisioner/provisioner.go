@@ -21,7 +21,6 @@ import (
 	"github.com/dirien/minectl-sdk/cloud/oci"
 	"github.com/dirien/minectl-sdk/cloud/ovh"
 	"github.com/dirien/minectl-sdk/cloud/scaleway"
-	"github.com/dirien/minectl-sdk/cloud/vexxhost"
 	"github.com/dirien/minectl-sdk/cloud/vultr"
 	"github.com/dirien/minectl-sdk/common"
 	"github.com/dirien/minectl-sdk/model"
@@ -260,12 +259,6 @@ func getProvisioner(provider, region string) (automation.Automation, error) { //
 		return cloudProvider, nil
 	case model.ProviderAws:
 		cloudProvider, err := aws.NewAWS(region)
-		if err != nil {
-			return nil, err
-		}
-		return cloudProvider, nil
-	case model.ProviderVexxhost:
-		cloudProvider, err := vexxhost.NewVEXXHOST()
 		if err != nil {
 			return nil, err
 		}

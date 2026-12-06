@@ -26,7 +26,6 @@ func TestProviderIdentifiers(t *testing.T) {
 		{"azure", model.ProviderAzure},
 		{"oci", model.ProviderOci},
 		{"aws", model.ProviderAws},
-		{"vexxhost", model.ProviderVexxhost},
 		{"fuga", model.ProviderFuga},
 		{"exoscale", model.ProviderExoscale},
 	}
@@ -48,6 +47,7 @@ func TestGetProvisionerUnknownProvider(t *testing.T) {
 		{"unknown provider", "does-not-exist"},
 		{"empty provider", ""},
 		{"wrong case", "HETZNER"},
+		{"removed provider vexxhost", "vexxhost"},
 	}
 
 	for _, tt := range tests {

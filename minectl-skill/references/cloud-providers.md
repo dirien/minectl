@@ -15,7 +15,6 @@
 | Azure | `azure` | `AZURE_SUBSCRIPTION_ID` (uses DefaultAzureCredential) |
 | Oracle Cloud (OCI) | `oci` | OCI SDK config (default) |
 | AWS | `aws` | Standard AWS SDK credentials |
-| VEXXHOST | `vexxhost` | OpenStack env vars |
 | Exoscale | `exoscale` | `EXOSCALE_API_KEY`, `EXOSCALE_API_SECRET` |
 | Fuga Cloud | `fuga` | OpenStack env vars |
 
