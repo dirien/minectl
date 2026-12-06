@@ -10,7 +10,7 @@ require (
 	github.com/Tnze/go-mc v1.20.2
 	github.com/blang/semver/v4 v4.0.0
 	github.com/c-bata/go-prompt v0.2.6
-	github.com/dirien/minectl-sdk v0.22.0
+	github.com/dirien/minectl-sdk v0.24.0
 	github.com/mitchellh/go-homedir v1.1.0
 	github.com/morikuni/aec v1.1.0
 	github.com/pkg/errors v0.9.1
