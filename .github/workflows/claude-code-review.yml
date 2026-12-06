@@ -42,9 +42,9 @@ jobs:
         uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-          # Most PRs here are opened by the superplanedirien GitHub App.
+          # Most PRs here are opened by the dirien-superplane-gh-app GitHub App.
           # The action rejects bot actors unless they are listed.
-          allowed_bots: "superplanedirien[bot]"
+          allowed_bots: "dirien-superplane-gh-app[bot]"
           prompt: |
             REPO: ${{ github.repository }}
             PR NUMBER: ${{ github.event.pull_request.number }}
