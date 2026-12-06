@@ -1,4 +1,4 @@
-package minectl
+package manifest
 
 import (
 	"strings"
@@ -32,8 +32,8 @@ func TestWithEditionDefaultProperties(t *testing.T) {
 	}
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			if got := withEditionDefaultProperties(tt.edition, tt.properties); got != tt.want {
-				t.Errorf("withEditionDefaultProperties(%q, %q) = %q, want %q", tt.edition, tt.properties, got, tt.want)
+			if got := WithEditionDefaultProperties(tt.edition, tt.properties); got != tt.want {
+				t.Errorf("WithEditionDefaultProperties(%q, %q) = %q, want %q", tt.edition, tt.properties, got, tt.want)
 			}
 		})
 	}
@@ -41,8 +41,8 @@ func TestWithEditionDefaultProperties(t *testing.T) {
 
 func TestWithEditionDefaultPropertiesNeverAddsRakNet(t *testing.T) {
 	for _, props := range []string{"", levelSeed, "server-udp-ports=19132"} {
-		if got := withEditionDefaultProperties(bedrockEdition, props); strings.Contains(got, "transport=raknet") {
-			t.Errorf("withEditionDefaultProperties(%q, %q) = %q, must not contain transport=raknet", bedrockEdition, props, got)
+		if got := WithEditionDefaultProperties(bedrockEdition, props); strings.Contains(got, "transport=raknet") {
+			t.Errorf("WithEditionDefaultProperties(%q, %q) = %q, must not contain transport=raknet", bedrockEdition, props, got)
 		}
 	}
 }
