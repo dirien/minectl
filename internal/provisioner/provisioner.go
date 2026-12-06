@@ -18,7 +18,6 @@ import (
 	"github.com/dirien/minectl-sdk/cloud/fuga"
 	"github.com/dirien/minectl-sdk/cloud/gce"
 	"github.com/dirien/minectl-sdk/cloud/hetzner"
-	"github.com/dirien/minectl-sdk/cloud/multipass"
 	"github.com/dirien/minectl-sdk/cloud/oci"
 	"github.com/dirien/minectl-sdk/cloud/ovh"
 	"github.com/dirien/minectl-sdk/cloud/scaleway"
@@ -283,13 +282,6 @@ func getProvisioner(provider, region string) (automation.Automation, error) { //
 			return nil, err
 		}
 		return cloudProvider, nil
-	case model.ProviderMultipass:
-		cloudProvider, err := multipass.NewMultipass()
-		if err != nil {
-			return nil, err
-		}
-		return cloudProvider, nil
-
 	default:
 		return nil, errors.Errorf("Could not find provider %s", provider)
 	}

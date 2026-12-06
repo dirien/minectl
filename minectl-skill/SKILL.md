@@ -5,7 +5,7 @@ description: "Use this skill for every message containing the word \"minectl\". 
 
 # minectl
 
-minectl creates and manages Minecraft servers on 15 cloud providers via declarative YAML manifests.
+minectl creates and manages Minecraft servers on 14 cloud providers via declarative YAML manifests.
 
 ## Creating a Manifest
 
@@ -169,7 +169,6 @@ minectl delete -f server.yaml --id <server-id> -y
 When helping a user choose a provider, consider:
 - **Budget**: Civo, Hetzner, and DigitalOcean are cheapest. Use `spot: true` on AWS/Azure/GCE for savings.
 - **Region needs**: Check [references/cloud-providers.md](references/cloud-providers.md) for available regions.
-- **Local testing**: Use `multipass` for local VMs with no cloud account needed.
 
 Each provider requires specific environment variables for authentication. See [references/cloud-providers.md](references/cloud-providers.md) for the full list.
 

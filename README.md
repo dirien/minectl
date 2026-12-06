@@ -24,7 +24,6 @@
 ![Oracle Cloud Infrastructure](https://img.shields.io/badge/Oracle_Cloud_Infrastructure-F80000?style=for-the-badge&logo=oracle&logoColor=white)
 ![Amazon AWS](https://img.shields.io/badge/Amazon_AWS-FF9900?style=for-the-badge&logo=amazonaws&logoColor=white)
 ![VEXXHOST](https://img.shields.io/badge/VEXXHOST-2A1659?style=for-the-badge&logo=vexxhost&logoColor=white)
-![Multipass](https://img.shields.io/badge/Multipass-E95420?style=for-the-badge&logo=ubuntu&logoColor=white)
 ![Exoscale](https://img.shields.io/badge/Exoscale-DA291C?style=for-the-badge&logo=exoscale&logoColor=white)
 ![Fuga Cloud](https://img.shields.io/badge/fuga_cloud-242F4B?style=for-the-badge&logo=fugacloud&logoColor=white)
 
@@ -73,7 +72,6 @@ It is a private side project of me, to learn more about Go, CLI and multi-cloud 
 | Oracle Cloud Infrastructure | https://www.oracle.com/cloud/ |
 | Amazon AWS | https://aws.amazon.com/ |
 | VEXXHOST | https://vexxhost.com/ |
-| Multipass | https://multipass.run/ |
 | Exoscale | https://www.exoscale.com/ |
 | Fuga Cloud | https://fuga.cloud/ |
 
@@ -164,6 +162,10 @@ make build
 ## Known Limitations
 
 `minectl 🗺` is still under development. There will be the possibility for breaking changes.
+
+### Breaking changes
+
+- Ubuntu Multipass support was removed. Manifests with `cloud: multipass` no longer work and fail with `Could not find provider multipass`. Use one of the [supported cloud providers](#supported-cloud-providers) instead.
 
 ## Contributing
 

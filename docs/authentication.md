@@ -216,16 +216,6 @@ Download the `OpenStack RC File` from the Horizon UI by clicking on the "Downloa
 
 To execute the file, run `source xxxx-openrc.sh` and you will be prompted for your password.
 
-### Multipass
-
-> Set the plan to cpu-memG. For example: `1-2G`
-
-Multipass is a mini-cloud on your workstation using native hypervisors of all the supported platforms (Windows, macOS and Linux). It will give you an Ubuntu command line in just a click ("Open shell") or a simple `multipass shell` command, or even a keyboard shortcut.
-
-Find what images are available with `multipass find` and create new instances with `multipass launch`.
-
-To install multipass, follow the instructions on [multipass.run](https://multipass.run/) for your platform.
-
 ### Exoscale
 
 Go to the IAM section in the Exoscale Console and create a new API key. You can restrict the key to just perform operations on the `compute` service.

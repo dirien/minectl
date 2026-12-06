@@ -29,7 +29,6 @@ func TestProviderIdentifiers(t *testing.T) {
 		{"vexxhost", model.ProviderVexxhost},
 		{"fuga", model.ProviderFuga},
 		{"exoscale", model.ProviderExoscale},
-		{"multipass", model.ProviderMultipass},
 	}
 
 	for _, tt := range tests {
@@ -42,11 +41,28 @@ func TestProviderIdentifiers(t *testing.T) {
 }
 
 func TestGetProvisionerUnknownProvider(t *testing.T) {
-	p, err := getProvisioner("does-not-exist", "")
-	if err == nil {
-		t.Fatal("getProvisioner() error = nil, want error for unknown provider")
+	tests := []struct {
+		name     string
+		provider string
+	}{
+		{"unknown provider", "does-not-exist"},
+		{"empty provider", ""},
+		{"wrong case", "HETZNER"},
 	}
-	if p != nil {
-		t.Errorf("getProvisioner() = %v, want nil", p)
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			p, err := getProvisioner(tt.provider, "")
+			if err == nil {
+				t.Fatalf("getProvisioner(%q) error = nil, want unknown-provider error", tt.provider)
+			}
+			want := "Could not find provider " + tt.provider
+			if err.Error() != want {
+				t.Errorf("getProvisioner(%q) error = %q, want %q", tt.provider, err.Error(), want)
+			}
+			if p != nil {
+				t.Errorf("getProvisioner(%q) = %v, want nil", tt.provider, p)
+			}
+		})
 	}
 }
