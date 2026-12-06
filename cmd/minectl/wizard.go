@@ -85,11 +85,17 @@ const bedrockServerPort = 19132
 // so players can join. NetherNet is the only transport that Bedrock supports: the server
 // takes the signaling handshake on TCP server-port and then runs gameplay over UDP.
 // server-udp-ports pins gameplay UDP to the server port instead of random ephemeral
-// ports, so one TCP+UDP firewall rule on that port is enough.
+// ports, so one TCP+UDP firewall rule on that port is enough. The <public_ip> prefix
+// makes the server advertise its public IP for gameplay UDP, so clients can join on
+// clouds that NAT the public IP. minectl-sdk resolves the placeholder on the server
+// before every start.
 var bedrockDefaultProperties = []struct{ key, value string }{
 	{"transport", "nethernet"},
-	{"server-udp-ports", strconv.Itoa(bedrockServerPort)},
+	{"server-udp-ports", bedrockUDPPorts},
 }
+
+// bedrockUDPPorts is the default server-udp-ports value: <public_ip>:<port>:<port>.
+var bedrockUDPPorts = "<public_ip>:" + strconv.Itoa(bedrockServerPort) + ":" + strconv.Itoa(bedrockServerPort)
 
 // withEditionDefaultProperties adds server.properties defaults that an edition
 // needs to accept connections. It keeps any value the user already set.

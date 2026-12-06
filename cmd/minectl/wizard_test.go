@@ -6,9 +6,10 @@ import (
 )
 
 const (
-	bedrockEdition  = "bedrock"
-	levelSeed       = "level-seed=abc"
-	bedrockDefaults = "transport=nethernet\nserver-udp-ports=19132"
+	bedrockEdition      = "bedrock"
+	levelSeed           = "level-seed=abc"
+	bedrockUDPPortsLine = "server-udp-ports=<public_ip>:19132:19132"
+	bedrockDefaults     = "transport=nethernet\n" + bedrockUDPPortsLine
 )
 
 func TestWithEditionDefaultProperties(t *testing.T) {
@@ -21,8 +22,8 @@ func TestWithEditionDefaultProperties(t *testing.T) {
 		{"bedrock empty", bedrockEdition, "", bedrockDefaults},
 		{"bedrock appends", bedrockEdition, "level-seed=abc\nview-distance=10", "level-seed=abc\nview-distance=10\n" + bedrockDefaults},
 		{"bedrock trailing newline", bedrockEdition, levelSeed + "\n", levelSeed + "\n" + bedrockDefaults},
-		{"bedrock keeps user transport", bedrockEdition, "transport=custom", "transport=custom\nserver-udp-ports=19132"},
-		{"bedrock keeps spaced user transport", bedrockEdition, "level-seed=abc\n  transport = custom", "level-seed=abc\n  transport = custom\nserver-udp-ports=19132"},
+		{"bedrock keeps user transport", bedrockEdition, "transport=custom", "transport=custom\n" + bedrockUDPPortsLine},
+		{"bedrock keeps spaced user transport", bedrockEdition, "level-seed=abc\n  transport = custom", "level-seed=abc\n  transport = custom\n" + bedrockUDPPortsLine},
 		{"bedrock keeps user udp ports", bedrockEdition, "server-udp-ports=20000", "server-udp-ports=20000\ntransport=nethernet"},
 		{"bedrock keeps both user values", bedrockEdition, "transport=nethernet\nserver-udp-ports=20000", "transport=nethernet\nserver-udp-ports=20000"},
 		{"java untouched", "java", levelSeed, levelSeed},

@@ -29,7 +29,7 @@ spec:
       white-list=false
       server-portv6=19133
       transport=nethernet
-      server-udp-ports=19132
+      server-udp-ports=<public_ip>:19132:19132
       view-distance=32
       tick-distance=4
       player-idle-timeout=30

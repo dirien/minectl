@@ -16,10 +16,11 @@ const (
 
 // Bedrock 1.26.x only accepts players over NetherNet: the signaling handshake uses TCP
 // server-port and gameplay uses UDP on server-udp-ports. With transport=raknet the server
-// answers RakNet pings, but players can't join.
+// answers RakNet pings, but players can't join. The <public_ip> prefix in server-udp-ports
+// lets players join on clouds that NAT the public IP; minectl-sdk resolves it on the server.
 var (
-	bedrockWantProps   = []string{"transport=nethernet", "server-udp-ports=19132"}
-	bedrockUnwantProps = []string{"transport=raknet"}
+	bedrockWantProps   = []string{"transport=nethernet", "server-udp-ports=<public_ip>:19132:19132"}
+	bedrockUnwantProps = []string{"transport=raknet", "server-udp-ports=19132"}
 )
 
 type exampleManifestCase struct {
