@@ -40,7 +40,7 @@ spec:
     arm: true|false
   minecraft:
     java:
-      openjdk: "8|16 use jdk 8 for <1.17 java server version"
+      openjdk: "8|16|17|21|25 use 25 for 26.x, 21 for 1.20.5-1.21.x, 17 for 1.18-1.20.4, 16 for 1.17, 8 for <1.17"
       xmx: 2G
       xms: 2G
       options:
@@ -160,7 +160,7 @@ Configure JVM settings for optimal performance:
 spec:
   minecraft:
     java:
-      openjdk: "17"
+      openjdk: 25
       xmx: 4G
       xms: 4G
       options:
@@ -202,3 +202,26 @@ spec:
       spawn-monsters=true
       spawn-animals=true
 ```
+
+#### Bedrock 1.26.x networking
+
+Bedrock 1.26.x (`edition: bedrock`) only accepts players over NetherNet. The server takes the signaling handshake on TCP
+`server-port` (19132, from `spec.server.port`) and runs gameplay over UDP on the ports in `server-udp-ports`. The
+shipped Bedrock examples set:
+
+```yaml
+spec:
+  minecraft:
+    edition: bedrock
+    properties: |
+      transport=nethernet
+      server-udp-ports=<public_ip>:19132:19132
+```
+
+- The server port needs both TCP and UDP. The cloud firewalls that minectl-sdk creates open both; if you manage your own
+  firewall, open both too.
+- `<public_ip>` is a placeholder. minectl-sdk v0.24.0 or later replaces it with the server's public IPv4 address before
+  every start, so players can join on clouds that NAT the public IP (AWS, GCE, OCI). If you leave out
+  `server-udp-ports`, minectl-sdk adds this value for you.
+- Do not set `transport=raknet`. The server then answers pings, but players can't join.
+- Nukkit and PowerNukkit use RakNet and are not affected.

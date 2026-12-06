@@ -1,8 +1,8 @@
-## New - 1.21.11 support
+## New - Java 26.3 and Bedrock 1.26.66.1 support
 
-`minectl 🗺`️️ supports the `Minecraft 1.21.11` version
+`minectl 🗺`️️ supports `Minecraft: Java Edition 26.3` and `Minecraft: Bedrock Edition 1.26.66.1`.
 
-<img alt="logo" src="docs/img/1_21_11_logo.png" width="40%"/>
+<img alt="logo" src="docs/img/26_3_logo.jpg" width="40%"/>
 
 # `minectl 🗺`
 

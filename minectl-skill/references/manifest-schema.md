@@ -29,7 +29,7 @@ spec:
     port: <int>             # Minecraft server port (default 25565)
   minecraft:
     java:                   # required for Java editions
-      openjdk: <int>        # OpenJDK version: 8, 16, 17, 21
+      openjdk: <int>        # OpenJDK version: 8, 16, 17, 21, 25 (25 for Java 26.x)
       xmx: <string>        # max heap (e.g., "2G")
       xms: <string>        # initial heap (e.g., "2G")
       options: [<string>]   # optional, extra JVM flags
@@ -39,7 +39,7 @@ spec:
         enabled: <bool>     # enable RCON
         broadcast: <bool>   # broadcast RCON to ops
     edition: <string>       # required: java|papermc|spigot|craftbukkit|fabric|forge|purpur|bedrock|nukkit|powernukkit
-    version: <string>       # required: Minecraft version (e.g., "1.21", "1.20.4-388")
+    version: <string>       # required: Minecraft version (e.g., "26.3" for java, "1.26.66.1" for bedrock, "1.20.4-388")
     eula: <bool>            # required: must be true
     properties: |           # optional: server.properties content
       key=value
