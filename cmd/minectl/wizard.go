@@ -12,6 +12,7 @@ import (
 	"github.com/dirien/minectl-sdk/common"
 	"github.com/dirien/minectl-sdk/model"
 	"github.com/dirien/minectl-sdk/template"
+	"github.com/dirien/minectl/internal/manifest"
 	"github.com/dirien/minectl/internal/ui"
 	"github.com/spf13/cobra"
 )
@@ -51,6 +52,8 @@ var javaVersionOptions = []huh.Option[string]{
 	huh.NewOption("Java 8", "8"),
 	huh.NewOption("Java 16", "16"),
 	huh.NewOption("Java 17", "17"),
+	huh.NewOption("Java 21", "21"),
+	huh.NewOption("Java 25", "25"),
 }
 
 var editionOptions = []huh.Option[string]{
@@ -83,7 +86,7 @@ func runWizard(cmd *cobra.Command, _ []string) error {
 		SSHPort:  "22",
 		BanTime:  "600",
 		MaxRetry: "6",
-		Java:     "16",
+		Java:     "25",
 		Heap:     "2G",
 		Edition:  "java",
 	}
@@ -247,6 +250,7 @@ func runWizard(cmd *cobra.Command, _ []string) error {
 
 	// Set features
 	wizard.Features = features
+	wizard.Properties = manifest.WithEditionDefaultProperties(wizard.Edition, wizard.Properties)
 
 	config, err := template.NewTemplateConfig(wizard)
 	if err != nil {

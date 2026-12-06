@@ -16,10 +16,10 @@ spec:
     port: 19132
   minecraft:
     edition: bedrock
-    version: 1.26.0.2
+    version: 1.26.66.1
     eula: true
     properties: |
-      server-name=Civo Minecraft
+      server-name=OCI Minecraft - Bedrock edition
       gamemode=survival
       force-gamemode=false
       difficulty=normal
@@ -28,6 +28,8 @@ spec:
       online-mode=true
       white-list=false
       server-portv6=19133
+      transport=nethernet
+      server-udp-ports=<public_ip>:19132:19132
       view-distance=32
       tick-distance=4
       player-idle-timeout=30
