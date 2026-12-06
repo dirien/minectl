@@ -86,7 +86,15 @@ Different editions need different server.properties and resource allocations. Ge
 
 **Bedrock / Nukkit / PowerNukkit:**
 - No `java` block needed in the manifest (Bedrock is a native binary, not Java-based).
-- Default port is `19132` (UDP), not `25565`.
+- Default port is `19132`, not `25565`.
+- Bedrock `1.26.x` (`edition: bedrock`) only accepts players over NetherNet: the signaling handshake uses TCP `19132`, and gameplay uses UDP on the ports in `server-udp-ports`. The server port needs both TCP and UDP (the cloud firewalls that minectl-sdk creates open both). Nukkit and PowerNukkit use RakNet (UDP only) and need none of this.
+- For `edition: bedrock`, put these lines in `properties`:
+  ```
+  transport=nethernet
+  server-udp-ports=<public_ip>:19132:19132
+  ```
+  minectl-sdk v0.24.0 or later replaces `<public_ip>` with the server's public IPv4 address before every start, so players can join on clouds that NAT the public IP (AWS, GCE, OCI). If `server-udp-ports` is missing, the SDK adds this value for you.
+- Never set `transport=raknet` for Bedrock `1.26.x`. The server answers pings, but players can't join.
 - RCON is not available for Bedrock edition.
 - Lower resource requirements: 1-2G RAM is typically sufficient.
 

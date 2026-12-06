@@ -12,6 +12,10 @@ The Vanilla software is the original, untouched, unmodified Minecraft server sof
 
 > Java Edition 26.x servers require Java 25. Set `openjdk: 25` in your manifest.
 
+> Bedrock Edition 1.26.x servers only accept players over NetherNet (TCP and UDP on the server port). Set
+> `transport=nethernet` and `server-udp-ports=<public_ip>:19132:19132` in `properties`, and never `transport=raknet`.
+> See [Bedrock 1.26.x networking](configuration.md#bedrock-126x-networking).
+
 ### CraftBukkit
 
 CraftBukkit is a lightly modified version of the Vanilla software allowing it to be able to run Bukkit plugins.
