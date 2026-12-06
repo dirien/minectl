@@ -18,7 +18,6 @@
 | VEXXHOST | `vexxhost` | OpenStack env vars |
 | Exoscale | `exoscale` | `EXOSCALE_API_KEY`, `EXOSCALE_API_SECRET` |
 | Fuga Cloud | `fuga` | OpenStack env vars |
-| Ubuntu Multipass | `multipass` | None (local) |
 
 ## Region Examples
 
