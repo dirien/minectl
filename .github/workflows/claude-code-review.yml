@@ -1,0 +1,114 @@
+name: claude-code-review
+
+# Claude reviews a PR once when it is opened. Pushes start no review.
+# A human adds the claude-review label to request another review. The
+# remove-label job removes the label again after the run.
+on:
+  pull_request:
+    types: [opened, labeled]
+
+permissions:
+  contents: read
+
+# Only review events share a group. Other events (unrelated labels, or a
+# claude-review label added by a bot) get a unique group, so they cannot
+# cancel a running review. Keep this condition in sync with the review job.
+concurrency:
+  group: claude-review-${{ github.event.pull_request.number }}-${{ ((github.event.action == 'opened' || (github.event.action == 'labeled' && github.event.label.name == 'claude-review' && github.event.sender.type != 'Bot')) && github.event.pull_request.user.login != 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository) && 'review' || github.run_id }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    # Review once on open (also for PRs opened by the allowed bot). Re-review
+    # only when a human adds the claude-review label.
+    if: (github.event.action == 'opened' || (github.event.action == 'labeled' && github.event.label.name == 'claude-review' && github.event.sender.type != 'Bot')) && github.event.pull_request.user.login != 'dependabot[bot]' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      # Read-only: Claude cannot change code. Comments are posted with the
+      # Claude GitHub App token, which the action gets through OIDC.
+      contents: read
+      pull-requests: read
+      issues: read
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@df4cb1c069e1874edd31b4311f1884172cec0e10 # v6.0.3
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Claude review
+        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1.0.295
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # Most PRs here are opened by the superplanedirien GitHub App.
+          # The action rejects bot actors unless they are listed.
+          allowed_bots: "superplanedirien[bot]"
+          prompt: |
+            REPO: ${{ github.repository }}
+            PR NUMBER: ${{ github.event.pull_request.number }}
+            TRIGGER: ${{ github.event.action }}
+
+            You are reviewing this pull request. You only post comments.
+            Never create, edit, or delete files. Never commit or push.
+
+            The pull request branch is checked out in the current working directory.
+
+            1. Read AGENTS.md in the repository root first. Treat it as the review
+               rule set. When the PR touches cmd/minectl/, also read
+               cmd/minectl/AGENTS.md. Pay attention to error handling (errcheck),
+               gosec and golangci-lint conventions (tagliatelle struct tags,
+               forbidigo, no ioutil.*), and check:
+               - Module boundaries: no business logic in cmd/minectl/, no direct
+                 cloud API calls in internal/provisioner/, no side effects in
+                 internal/manifest/.
+               - Example manifests under config/ must match the provider and
+                 edition in their file name. Copy-paste errors in server-name
+                 have happened before.
+               - Provider lists must stay in sync across the provisioner, the
+                 wizard, the list flag help, README.md, docs/, and minectl-skill/.
+               - No secrets or cloud tokens in code, manifests, or docs.
+            2. Read the pull request metadata with `gh pr view` and the diff with
+               `gh pr diff`. Use Read, Glob, and Grep to look at surrounding code
+               when you need more context.
+            3. For each concrete finding (bug, security issue, rule violation in
+               AGENTS.md, missing error handling, missing tests for new code
+               paths), post one inline comment on the changed line with
+               `mcp__github_inline_comment__create_inline_comment` (with
+               `confirmed: true`). Do not post comments on style nits that the
+               linters already enforce, and do not repeat the same finding.
+            4. Then post exactly one summary comment with `gh pr comment`. Give a
+               short overview of the change and list the findings. If there are
+               no findings, say so.
+
+            Always review this pull request, also when a bot opened it and also
+            when it already has earlier Claude comments. Review the current diff.
+            Only post GitHub comments; do not return the review as a message.
+
+            If TRIGGER is `labeled`, this is a re-review that a maintainer
+            requested with the `claude-review` label:
+            - Read the existing comments with `gh pr view --comments` first.
+            - Do not repeat inline comments that are already posted and still
+              accurate. Only post inline comments for new findings.
+            - Start the summary comment with a statement that this is a
+              re-review requested by the `claude-review` label.
+          claude_args: '--model claude-opus-5-5 --allowedTools "Read,Glob,Grep,mcp__github_inline_comment__create_inline_comment,Bash(gh pr diff:*),Bash(gh pr view:*),Bash(gh pr comment:*)" --max-turns 30'
+
+  remove-label:
+    # Remove the claude-review label after the run, so that adding it again
+    # requests another review. Also runs when a bot added the label (the review
+    # job is skipped then), so the label does not linger. Label removal with
+    # GITHUB_TOKEN does not start new workflow runs.
+    needs: review
+    if: always() && github.event.action == 'labeled' && github.event.label.name == 'claude-review'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - name: Remove claude-review label
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: gh pr edit "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --remove-label claude-review
