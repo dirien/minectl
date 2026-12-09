@@ -10,6 +10,9 @@ Use the wizard to create configuration files interactively:
 minectl wizard
 ```
 
+The wizard asks for the Minecraft version before the Java version and preselects the JDK that the version needs
+(Java 25 for 26.x, Java 21 for 1.20.5-1.21.x, Java 17 for older releases). You can still choose another JDK.
+
 [![asciicast](https://asciinema.org/a/439572.svg)](https://asciinema.org/a/439572)
 
 ## MinecraftServer Config
@@ -40,7 +43,7 @@ spec:
     arm: true|false
   minecraft:
     java:
-      openjdk: "8|16|17|21|25 use 25 for 26.x, 21 for 1.20.5-1.21.x, 17 for 1.18-1.20.4, 16 for 1.17, 8 for <1.17"
+      openjdk: "17|21|25 use 25 for 26.x, 21 for 1.20.5-1.21.x, 17 for 1.18-1.20.4"
       xmx: 2G
       xms: 2G
       options:
