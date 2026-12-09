@@ -48,12 +48,48 @@ var providerOptions = []huh.Option[string]{
 	huh.NewOption("Fuga Cloud", "Fuga Cloud"),
 }
 
+// javaVersionOptions lists the supported OpenJDK versions, see manifest.RecommendedJDK.
 var javaVersionOptions = []huh.Option[string]{
-	huh.NewOption("Java 8", "8"),
-	huh.NewOption("Java 16", "16"),
-	huh.NewOption("Java 17", "17"),
-	huh.NewOption("Java 21", "21"),
-	huh.NewOption("Java 25", "25"),
+	huh.NewOption("Java 17", manifest.JDK17),
+	huh.NewOption("Java 21", manifest.JDK21),
+	huh.NewOption("Java 25", manifest.JDK25),
+}
+
+// javaVersionOptionsFor returns javaVersionOptions with the JDK that the Minecraft
+// version needs marked as recommended.
+func javaVersionOptionsFor(version string) []huh.Option[string] {
+	recommended := manifest.RecommendedJDK(version)
+	options := make([]huh.Option[string], 0, len(javaVersionOptions))
+	for _, o := range javaVersionOptions {
+		if o.Value == recommended {
+			o.Key += " (recommended)"
+		}
+		options = append(options, o)
+	}
+	return options
+}
+
+// jdkAccessor backs the Java select. Until the user picks a JDK for the current
+// Minecraft version, it returns the recommended JDK, so the select preselects it.
+// Changing the version afterwards resets the default to the new recommendation.
+type jdkAccessor struct {
+	version   *string
+	jdk       *string
+	chosen    bool
+	chosenFor string
+}
+
+func (a *jdkAccessor) Get() string {
+	if !a.chosen || a.chosenFor != *a.version {
+		return manifest.RecommendedJDK(*a.version)
+	}
+	return *a.jdk
+}
+
+func (a *jdkAccessor) Set(value string) {
+	*a.jdk = value
+	a.chosen = true
+	a.chosenFor = *a.version
 }
 
 var editionOptions = []huh.Option[string]{
@@ -86,7 +122,7 @@ func runWizard(cmd *cobra.Command, _ []string) error {
 		SSHPort:  "22",
 		BanTime:  "600",
 		MaxRetry: "6",
-		Java:     "25",
+		Java:     manifest.RecommendedJDK(""),
 		Heap:     "2G",
 		Edition:  "java",
 	}
@@ -184,7 +220,8 @@ func runWizard(cmd *cobra.Command, _ []string) error {
 			Validate(requiredValidator),
 	)
 
-	// Group 4: Features and edition selection
+	// Group 4: Features, edition and version selection. The version comes before
+	// the Java group, so the Java select can preselect the matching JDK.
 	featuresGroup := huh.NewGroup(
 		huh.NewMultiSelect[string]().
 			Title("Additional Features").
@@ -196,15 +233,23 @@ func runWizard(cmd *cobra.Command, _ []string) error {
 			Description("Select a Minecraft edition").
 			Options(editionOptions...).
 			Value(&wizard.Edition),
+		huh.NewInput().
+			Title("Minecraft Version").
+			Description("Enter the Minecraft version number").
+			Value(&wizard.Version).
+			Validate(requiredValidator),
 	)
 
 	// Group 5: Java configuration (hidden for Bedrock-based editions)
 	javaGroup := huh.NewGroup(
 		huh.NewSelect[string]().
 			Title("Java Version").
-			Description("Choose the Java version").
+			Description("Choose the Java version (preselected for your Minecraft version)").
 			Options(javaVersionOptions...).
-			Value(&wizard.Java),
+			OptionsFunc(func() []huh.Option[string] {
+				return javaVersionOptionsFor(wizard.Version)
+			}, &wizard.Version).
+			Accessor(&jdkAccessor{version: &wizard.Version, jdk: &wizard.Java}),
 		huh.NewInput().
 			Title("Java Heap Size").
 			Description("Enter the Java heap size (rule of thumb: half of available RAM)").
@@ -218,13 +263,8 @@ func runWizard(cmd *cobra.Command, _ []string) error {
 		return isBedrockEdition(wizard.Edition)
 	})
 
-	// Group 6: Minecraft version and properties
+	// Group 6: Minecraft properties
 	minecraftGroup := huh.NewGroup(
-		huh.NewInput().
-			Title("Minecraft Version").
-			Description("Enter the Minecraft version number").
-			Value(&wizard.Version).
-			Validate(requiredValidator),
 		huh.NewText().
 			Title("Additional Properties").
 			Description("Add additional Minecraft server properties (key=value, one per line)").

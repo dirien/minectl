@@ -52,6 +52,10 @@ coverage: ## Generates coverage report
 .PHONY: all
 all: test build coverage ## Test, builds and ship package for all supported platforms
 
+.PHONY: bump-versions
+bump-versions: ## Bump latest versions in versions.yaml, manifests and docs: make bump-versions JAVA=<ver> JDK=<n> BEDROCK=<ver>
+	@JAVA="$(JAVA)" JDK="$(JDK)" BEDROCK="$(BEDROCK)" sh hack/bump-versions.sh
+
 .PHONY: help
 help: ## Displays this help
 	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | sort | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[36m%-30s\033[0m %s\n", $$1, $$2}'

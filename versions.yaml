@@ -1,0 +1,8 @@
+# Latest upstream Minecraft releases that the shipped example manifests target.
+# Do not edit by hand: run `make bump-versions JAVA=<ver> JDK=<n> BEDROCK=<ver>`,
+# which rewrites this file, the example manifests and the docs.
+java:
+  version: "26.3"
+  jdk: 25
+bedrock:
+  version: "1.26.66.1"

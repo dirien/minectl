@@ -29,7 +29,7 @@ spec:
     port: <int>             # Minecraft server port (default 25565)
   minecraft:
     java:                   # required for Java editions
-      openjdk: <int>        # OpenJDK version: 8, 16, 17, 21, 25 (25 for Java 26.x)
+      openjdk: <int>        # OpenJDK version: 17, 21, 25 (25 for 26.x, 21 for 1.20.5-1.21.x, 17 for 1.18-1.20.4)
       xmx: <string>        # max heap (e.g., "2G")
       xms: <string>        # initial heap (e.g., "2G")
       options: [<string>]   # optional, extra JVM flags
