@@ -26,7 +26,7 @@ func TestWithEditionDefaultProperties(t *testing.T) {
 		{"bedrock keeps spaced user transport", bedrockEdition, "level-seed=abc\n  transport = custom", "level-seed=abc\n  transport = custom\n" + bedrockUDPPortsLine},
 		{"bedrock keeps user udp ports", bedrockEdition, "server-udp-ports=20000", "server-udp-ports=20000\ntransport=nethernet"},
 		{"bedrock keeps both user values", bedrockEdition, "transport=nethernet\nserver-udp-ports=20000", "transport=nethernet\nserver-udp-ports=20000"},
-		{"java untouched", "java", levelSeed, levelSeed},
+		{"java untouched", javaEdition, levelSeed, levelSeed},
 		{"nukkit untouched", "nukkit", "", ""},
 		{"powernukkit untouched", "powernukkit", "", ""},
 	}

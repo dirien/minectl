@@ -57,7 +57,7 @@ spec:
     eula: true
     properties: |
       level-seed=minectlrocks
-      broadcast-rcon-to-ops=true
+      max-players=100
       ...
 ```
 
@@ -192,16 +192,31 @@ Configure Minecraft server properties directly in the manifest:
 spec:
   minecraft:
     properties: |
+      motd=My Minecraft Server
       level-seed=minectlrocks
-      broadcast-rcon-to-ops=true
-      view-distance=10
-      max-players=20
-      difficulty=normal
-      gamemode=survival
-      pvp=true
-      spawn-monsters=true
-      spawn-animals=true
+      max-players=100
+      white-list=false
+      enforce-whitelist=false
 ```
+
+`properties` replaces the whole `server.properties` file. Every key that you leave out uses the server's built-in
+default, and the server ignores keys that it no longer knows, without a warning. minectl-sdk always adds `server-port` from
+`spec.server.port`, and adds the RCON settings from `spec.minecraft.java.rcon` when RCON is enabled, so set those in the
+manifest fields instead of `properties`.
+
+The shipped examples in [config](https://github.com/dirien/minectl/tree/main/config) only set values that differ from
+the current server defaults, plus a per-cloud `motd` (or `server-name` for Bedrock). All clouds of one edition use the
+same block. For example, Java 26.x defaults to `white-list=true`, so the Java examples set `white-list=false`.
+
+When you bump a server version, check the example blocks against fresh defaults:
+
+- Java and Java-based editions: run `java -jar server.jar --initSettings --nogui` with the new vanilla jar and compare
+  the generated `server.properties`.
+- Bedrock: compare with the `server.properties` file in the Bedrock Dedicated Server zip.
+- Nukkit and PowerNukkit: compare with the `ServerProperties` defaults in `cn/nukkit/Server.java` of the release.
+
+Drop keys that the new server no longer writes, and drop values that now equal the default. Then update the allowed
+overrides in `internal/manifest/manifest_test.go`.
 
 #### Bedrock 1.26.x networking
 

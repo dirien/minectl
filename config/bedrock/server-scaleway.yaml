@@ -20,29 +20,9 @@ spec:
     eula: true
     properties: |
       server-name=Scaleway Minecraft
-      gamemode=survival
-      force-gamemode=false
-      difficulty=normal
-      allow-cheats=false
-      max-players=100
-      online-mode=true
-      white-list=false
-      server-portv6=19133
       transport=nethernet
       server-udp-ports=<public_ip>:19132:19132
-      view-distance=32
-      tick-distance=4
-      player-idle-timeout=30
-      max-threads=8
-      level-name=Bedrock level
+      allow-list=false
+      max-players=100
+      difficulty=normal
       level-seed=
-      default-player-permission-level=member
-      texturepack-required=false
-      content-log-file-enabled=false
-      compression-threshold=1
-      server-authoritative-movement=server-auth
-      player-movement-score-threshold=20
-      player-movement-distance-threshold=0.3
-      player-movement-duration-threshold-in-ms=500
-      correct-player-movement=false
-      server-authoritative-block-breaking=false
