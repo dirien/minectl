@@ -1,18 +1,45 @@
 package manifest
 
 import (
+	"os"
 	"path/filepath"
 	"slices"
 	"strings"
 	"testing"
+
+	"sigs.k8s.io/yaml"
 )
 
-// Latest upstream releases that the shipped example manifests target.
-const (
-	latestJavaVersion    = "26.3"
-	latestJavaJDK        = 25
-	latestBedrockVersion = "1.26.66.1"
-)
+// versionsFile holds the latest upstream releases that the shipped example manifests
+// target. `make bump-versions` rewrites it together with the manifests and docs.
+const versionsFile = "../../versions.yaml"
+
+type latestVersions struct {
+	Java struct {
+		Version string `json:"version"`
+		JDK     int    `json:"jdk"`
+	} `json:"java"`
+	Bedrock struct {
+		Version string `json:"version"`
+	} `json:"bedrock"`
+}
+
+// loadLatestVersions reads versionsFile and fails the test if a value is missing.
+func loadLatestVersions(t *testing.T) latestVersions {
+	t.Helper()
+	data, err := os.ReadFile(versionsFile)
+	if err != nil {
+		t.Fatalf("ReadFile(%q) error = %v", versionsFile, err)
+	}
+	var v latestVersions
+	if err := yaml.UnmarshalStrict(data, &v); err != nil {
+		t.Fatalf("Unmarshal(%q) error = %v", versionsFile, err)
+	}
+	if v.Java.Version == "" || v.Java.JDK == 0 || v.Bedrock.Version == "" {
+		t.Fatalf("%s must set java.version, java.jdk and bedrock.version, got %+v", versionsFile, v)
+	}
+	return v
+}
 
 // Bedrock 1.26.x only accepts players over NetherNet: the signaling handshake uses TCP
 // server-port and gameplay uses UDP on server-udp-ports. With transport=raknet the server
@@ -34,9 +61,10 @@ type exampleManifestCase struct {
 }
 
 func TestShippedExampleManifests(t *testing.T) {
+	latest := loadLatestVersions(t)
 	tests := []exampleManifestCase{
-		{"java examples", "../../config/java/*.yaml", "java", latestJavaVersion, latestJavaJDK, nil, nil},
-		{"bedrock examples", "../../config/bedrock/*.yaml", "bedrock", latestBedrockVersion, 0, bedrockWantProps, bedrockUnwantProps},
+		{"java examples", "../../config/java/*.yaml", "java", latest.Java.Version, latest.Java.JDK, nil, nil},
+		{"bedrock examples", "../../config/bedrock/*.yaml", "bedrock", latest.Bedrock.Version, 0, bedrockWantProps, bedrockUnwantProps},
 	}
 
 	for _, tt := range tests {
